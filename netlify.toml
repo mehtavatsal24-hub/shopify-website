@@ -4,7 +4,7 @@
   # Netlify will use the resulting dist folder
   publish = "dist"
 
-[headers]
+[[headers]]
   # Basic security headers for static sites
   for = "/*"
   [headers.values]
