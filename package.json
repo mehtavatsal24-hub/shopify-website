@@ -1,0 +1,10 @@
+{
+  "name": "maison-de-parfum",
+  "version": "1.0.0",
+  "description": "Storefront for Maison de Parfum",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "author": "",
+  "license": "ISC"
+}

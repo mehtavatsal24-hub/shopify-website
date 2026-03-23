@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison de Parfum | Where Scent Becomes Memory</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script type="module" src="https://cdn.shopify.com/storefront/web-components.js"></script>
+
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1409;
+            --accent-gold: #c9a84c;
+            --accent-cream: #f5f0e8;
+            --text-primary: #f5f0e8;
+            --text-accent: #c9a84c;
+            --border-bronze: #3d3020;
+            --border-gold: rgba(201, 168, 76, 0.4);
+            
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-subheading: 'Libre Baskerville', serif;
+            --font-body: 'EB Garamond', serif;
+            --font-accent: 'Cinzel Decorative', serif;
+
+            --spacing-unit: 8px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            /* Subtle grain texture overlay simulated with radial gradient noise or simple semi-transparent pseudo element */
+            position: relative;
+        }
+
+        /* Subtle grain and vignette via overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
+            font-weight: 300;
+            margin: 0;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1.125rem;
+            color: rgba(245, 240, 232, 0.85); /* Slightly dimmed cream */
+        }
+
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--text-accent);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: transparent;
+            color: var(--accent-cream);
+            border: 1px solid var(--accent-gold);
+            padding: 16px 32px;
+            font-family: var(--font-accent);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            background: rgba(201, 168, 76, 0.1);
+            color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(201, 168, 76, 0.3);
+            border-color: var(--accent-gold);
+        }
+
+        /* --- Header / Nav --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: background-color 0.4s ease, padding 0.4s ease;
+        }
+        
+        header.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 48px;
+            border-bottom: 1px solid var(--border-bronze);
+        }
+
+        .logo {
+            font-family: var(--font-accent);
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-family: var(--font-subheading);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .cart-icon-btn {
+            background: none;
+            border: none;
+            color: var(--accent-gold);
+            cursor: pointer;
+            outline: none;
+            transition: transform 0.3s ease;
+        }
+        .cart-icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Section 1: Hero Carousel --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .carousel-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.65) contrast(1.1);
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            bottom: 0px;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, rgba(10,10,10, 0.95) 0%, rgba(10,10,10, 0) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 8vw;
+            box-sizing: border-box;
+            z-index: 3;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            color: var(--accent-cream);
+            margin-bottom: 16px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            letter-spacing: 0.02em;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-subheading);
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--accent-gold);
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 4;
+        }
+
+        .carousel-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: rgba(201, 168, 76, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .carousel-dot.active {
+            background-color: var(--accent-gold);
+            transform: scale(1.3);
+        }
+
+        /* --- Section 2: Brand Statement --- */
+        .brand-statement {
+            padding: 120px 24px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .brand-statement::before, .brand-statement::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--accent-gold);
+            margin: 0 auto;
+        }
+        
+        .brand-statement::before { margin-bottom: 60px; }
+        .brand-statement::after { margin-top: 60px; }
+
+        .brand-statement h2 {
+            font-size: 2.5rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+        }
+
+        .brand-statement p {
+            font-size: 1.25rem;
+            line-height: 2;
+            font-style: italic;
+            font-family: var(--font-subheading);
+        }
+
+        /* --- Section 3: Product Grid --- */
+        .collection-section {
+            padding: 80px 5vw;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            letter-spacing: 0.2em;
+            color: var(--accent-gold);
+            margin-bottom: 16px;
+            font-family: var(--font-accent);
+        }
+
+        .section-header p {
+            font-family: var(--font-subheading);
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            border: 1px solid var(--border-bronze);
+            padding: 24px;
+            transition: all 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(to bottom, transparent, rgba(26, 20, 9, 0.4));
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 30px rgba(201, 168, 76, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .product-image-wrapper {
+            width: 100%;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            margin-bottom: 24px;
+            background-color: var(--border-bronze);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-image-wrapper shopify-media,
+        .product-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s ease;
+        }
+
+        .product-card:hover .product-image-wrapper shopify-media,
+        .product-card:hover .product-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .product-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        .product-price {
+            font-family: var(--font-subheading);
+            color: var(--accent-gold);
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+            flex-grow: 1;
+        }
+
+        /* --- Section 4: Philosophy --- */
+        .philosophy-section {
+            display: flex;
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-bronze);
+            border-bottom: 1px solid var(--border-bronze);
+            margin-top: 100px;
+        }
+
+        .philosophy-image {
+            flex: 1;
+            min-height: 600px;
+            background-image: url('Luxury_Perfume_Animation_Generation.mp4'); 
+            /* Fallback strategy here: Since it's a video, I'll use a video element inside */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .philosophy-image video {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+            filter: brightness(0.7) sepia(0.3) hue-rotate(-10deg);
+        }
+
+        .philosophy-content {
+            flex: 1;
+            padding: 8vw 6vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .philosophy-content h2 {
+            font-size: 2.25rem;
+            margin-bottom: 32px;
+            color: var(--accent-gold);
+            letter-spacing: 0.1em;
+        }
+
+        .quote-pull {
+            font-family: var(--font-subheading);
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--accent-gold);
+            margin-top: 40px;
+            padding-left: 24px;
+            border-left: 2px solid var(--accent-gold);
+        }
+
+        /* --- Section 5: Scent Notes --- */
+        .scent-families {
+            padding: 120px 5vw;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .fam-card {
+            flex: 1;
+            min-width: 250px;
+            padding: 40px 24px;
+            text-align: center;
+            border: 1px solid var(--border-bronze);
+            transition: all 0.3s ease;
+            display: block;
+        }
+        
+        .fam-card:hover {
+            border-color: var(--accent-gold);
+            background: rgba(201, 168, 76, 0.03);
+            transform: translateY(-5px);
+        }
+
+        .fam-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 24px;
+        }
+
+        .fam-title {
+            font-family: var(--font-accent);
+            font-size: 1rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .fam-desc {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: rgba(245, 240, 232, 0.7);
+        }
+
+        /* --- Section 6: Trust Bar Marquee --- */
+        .trust-bar {
+            background-color: #000;
+            border-top: 1px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 16px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-item {
+            display: inline-block;
+            margin: 0 40px;
+            font-family: var(--font-accent);
+            color: var(--accent-gold);
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- Section 7: Newsletter --- */
+        .newsletter-section {
+            padding: 120px 24px;
+            text-align: center;
+            background-color: var(--bg-secondary);
+            background-image: radial-gradient(circle at center, rgba(201,168,76,0.05) 0%, transparent 50%);
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 40px auto 0;
+            border-bottom: 1px solid var(--accent-gold);
+        }
+
+        .newsletter-form input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            padding: 16px 0;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(245, 240, 232, 0.4);
+            font-style: italic;
+        }
+
+        .newsletter-form button {
+            background: transparent;
+            border: none;
+            color: var(--accent-gold);
+            font-family: var(--font-accent);
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            padding: 0 16px;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            color: var(--text-primary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 5vw 32px;
+            background-color: var(--bg-primary);
+            border-top: 1px solid var(--border-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-accent);
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 24px;
+        }
+        
+        .footer-col p {
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0; margin: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            font-family: var(--font-subheading);
+            font-size: 0.95rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-bronze);
+            font-size: 0.8rem;
+            opacity: 0.5;
+            font-family: var(--font-body);
+        }
+
+        /* --- Product Modal (Embedded custom styling) --- */
+        .product-modal {
+            padding: 0;
+            border-radius: 0;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--accent-gold);
+            max-width: 900px;
+            width: 90%;
+            backdrop-filter: blur(20px);
+        }
+
+        .product-modal::backdrop {
+            background-color: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(5px);
+        }
+
+        .product-modal__close {
+            position: absolute;
+            top: 24px; right: 24px;
+            background: transparent; border: none;
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .product-modal__layout {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .product-modal__layout { flex-direction: row; }
+        }
+
+        .product-modal__media {
+            flex: 1;
+            background-color: #000;
+        }
+        
+        .product-modal__media shopify-media {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        .product-modal__details {
+            flex: 1;
+            padding: 60px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        .product-modal__title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--accent-cream);
+        }
+
+        .product-modal__price-container {
+            font-family: var(--font-subheading);
+            color: var(--accent-gold);
+            font-size: 1.25rem;
+        }
+
+        /* Shopify Cart Override */
+        shopify-cart {
+            --color-canvas: var(--bg-primary);
+            --color-text: var(--text-primary);
+        }
+
+        shopify-cart::part(dialog) {
+            background-color: var(--bg-primary);
+            border-left: 1px solid var(--accent-gold);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+        }
+
+        shopify-cart::part(primary-button) {
+            background-color: transparent !important;
+            border: 1px solid var(--accent-gold) !important;
+            color: var(--accent-cream) !important;
+            border-radius: 0;
+            padding: 16px;
+            font-family: var(--font-accent);
+            text-transform: uppercase;
+        }
+        shopify-cart::part(primary-button):hover {
+            background-color: rgba(201,168,76,0.1) !important;
+        }
+
+        shopify-cart::part(secondary-button) {
+            background-color: transparent !important;
+            color: var(--text-primary) !important;
+            fill: var(--text-primary) !important;
+            border: 1px solid var(--border-bronze) !important;
+        }
+
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .philosophy-section { flex-direction: column; }
+            .philosophy-image { min-height: 400px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            header { padding: 16px 24px; }
+            .hero-title { font-size: 2.75rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .nav-links { display: none; } /* Hide on mobile for now */
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+    <shopify-store store-domain="https://gvtyef-1x.myshopify.com" country="US" language="en">
+        
+        <!-- Cart -->
+        <shopify-cart id="cart">
+             <div slot="empty">Your collection is empty</div>
+             <div slot="checkout-button">PROCEED TO SECURE CHECKOUT</div>
+        </shopify-cart>
+
+        <!-- Header -->
+        <header id="site-header">
+            <div class="logo">Maison de Parfum</div>
+            <nav class="nav-links">
+                <a href="#collection">The Collection</a>
+                <a href="#story">Our Story</a>
+                <a href="#scent-guide">Scent Guide</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <button class="cart-icon-btn" onclick="document.getElementById('cart').showModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Section 1: Hero Carousel -->
+        <section class="hero">
+            <div class="carousel-track">
+                <!-- Slide 1: Velour Noir -->
+                <div class="carousel-slide active">
+                    <video src="Luxury_Perfume_Animation_Generation.mp4" autoplay loop muted playsinline></video>
+                    <div class="carousel-overlay">
+                        <h2 class="hero-title">Born From Darkness</h2>
+                        <p class="hero-subtitle">A fragrance that lingers long after you have left the room</p>
+                        <div>
+                            <button class="cta-button" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Discover Velour Noir</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2: Ambre Soleil -->
+                <div class="carousel-slide">
+                    <video src="Perfume_Bottle_Generation.mp4" autoplay loop muted playsinline></video>
+                    <div class="carousel-overlay">
+                        <h2 class="hero-title">Liquid Gold, Bottled</h2>
+                        <p class="hero-subtitle">The warmth of ancient spice routes captured in every drop</p>
+                        <div>
+                            <button class="cta-button" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Explore Ambre Soleil</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3: Glacé Blanc -->
+                <div class="carousel-slide">
+                    <video src="Perfume_Bottle_Generation_Complete.mp4" autoplay loop muted playsinline></video>
+                    <div class="carousel-overlay">
+                        <h2 class="hero-title">Cold. Pure. Unforgettable.</h2>
+                        <p class="hero-subtitle">A scent as rare and fleeting as the first light of winter</p>
+                        <div>
+                            <button class="cta-button" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Experience Glacé Blanc</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 4: Rosseau Vert -->
+                <div class="carousel-slide">
+                    <video src="Luxury_Perfume_Animation_Generation.mp4" autoplay loop muted playsinline style="transform: scaleX(-1);"></video>
+                    <div class="carousel-overlay">
+                        <h2 class="hero-title">The Scent of Old Money</h2>
+                        <p class="hero-subtitle">Worn by those who need no introduction</p>
+                        <div>
+                            <button class="cta-button" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Acquire Rosseau Vert</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-indicators">
+                <div class="carousel-dot active" data-index="0"></div>
+                <div class="carousel-dot" data-index="1"></div>
+                <div class="carousel-dot" data-index="2"></div>
+                <div class="carousel-dot" data-index="3"></div>
+            </div>
+        </section>
+
+        <!-- Section 2: Brand Statement -->
+        <section class="brand-statement fade-in">
+            <h2>A CENTURY OF SCENT. A LIFETIME OF MEMORY.</h2>
+            <p>Maison de Parfum was born from a single obsession — that fragrance is not merely worn, it is felt. Each bottle is a chapter. Each scent, a story told without words. We do not create perfumes. We create legacies.</p>
+        </section>
+
+        <!-- Section 3: Product Grid (Dynamic) -->
+        <section id="collection" class="collection-section">
+            <div class="section-header fade-in">
+                <h2>THE COLLECTION</h2>
+                <p>Four fragrances. Four worlds. One house.</p>
+            </div>
+            
+            <div class="product-grid">
+                <!-- Product 1: Velour Noir -->
+                <div class="product-card fade-in">
+                    <shopify-context type="product" handle="velour-noir">
+                        <template>
+                            <div class="product-image-wrapper">
+                                <img src="velour-noir.jpg" alt="Velour Noir" onerror="this.src='velour-noir.png'">
+                            </div>
+                            <div class="product-info">
+                                <h3><shopify-data query="product.title">Velour Noir</shopify-data></h3>
+                                <div class="product-price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></div>
+                                <div class="product-desc" style="font-size: 0.95rem; margin-bottom: 32px; flex-grow: 1; margin-top: 16px;">
+                                    <shopify-data query="product.descriptionHtml"></shopify-data>
+                                </div>
+                                <button class="cta-button" style="width: 100%;" onclick="document.getElementById('product-modal').showModal(); document.getElementById('product-modal-context').update(event);">Discover Ritual</button>
+                            </div>
+                        </template>
+                    </shopify-context>
+                </div>
+
+                <!-- Product 2: Ambre Soleil -->
+                <div class="product-card fade-in" style="animation-delay: 0.1s;">
+                    <shopify-context type="product" handle="ambre-soleil">
+                        <template>
+                            <div class="product-image-wrapper">
+                                <img src="ambre-soleil.jpg" alt="Ambre Soleil" onerror="this.src='ambre-soleil.png'">
+                            </div>
+                            <div class="product-info">
+                                <h3><shopify-data query="product.title">Ambre Soleil</shopify-data></h3>
+                                <div class="product-price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></div>
+                                <div class="product-desc" style="font-size: 0.95rem; margin-bottom: 32px; flex-grow: 1; margin-top: 16px;">
+                                    <shopify-data query="product.descriptionHtml"></shopify-data>
+                                </div>
+                                <button class="cta-button" style="width: 100%;" onclick="document.getElementById('product-modal').showModal(); document.getElementById('product-modal-context').update(event);">Discover Ritual</button>
+                            </div>
+                        </template>
+                    </shopify-context>
+                </div>
+
+                <!-- Product 3: Glacé Blanc -->
+                <div class="product-card fade-in" style="animation-delay: 0.2s;">
+                    <shopify-context type="product" handle="glace-blanc">
+                        <template>
+                            <div class="product-image-wrapper">
+                                <img src="glace-blanc.jpg" alt="Glacé Blanc" onerror="this.src='glace-blanc.png'">
+                            </div>
+                            <div class="product-info">
+                                <h3><shopify-data query="product.title">Glacé Blanc</shopify-data></h3>
+                                <div class="product-price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></div>
+                                <div class="product-desc" style="font-size: 0.95rem; margin-bottom: 32px; flex-grow: 1; margin-top: 16px;">
+                                    <shopify-data query="product.descriptionHtml"></shopify-data>
+                                </div>
+                                <button class="cta-button" style="width: 100%;" onclick="document.getElementById('product-modal').showModal(); document.getElementById('product-modal-context').update(event);">Discover Ritual</button>
+                            </div>
+                        </template>
+                    </shopify-context>
+                </div>
+
+                <!-- Product 4: Rosseau Vert -->
+                <div class="product-card fade-in" style="animation-delay: 0.3s;">
+                    <shopify-context type="product" handle="rosseau-vert">
+                        <template>
+                            <div class="product-image-wrapper">
+                                <img src="rosseau-vert.jpg" alt="Rosseau Vert" onerror="this.src='rosseau-vert.png'">
+                            </div>
+                            <div class="product-info">
+                                <h3><shopify-data query="product.title">Rosseau Vert</shopify-data></h3>
+                                <div class="product-price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></div>
+                                <div class="product-desc" style="font-size: 0.95rem; margin-bottom: 32px; flex-grow: 1; margin-top: 16px;">
+                                    <shopify-data query="product.descriptionHtml"></shopify-data>
+                                </div>
+                                <button class="cta-button" style="width: 100%;" onclick="document.getElementById('product-modal').showModal(); document.getElementById('product-modal-context').update(event);">Discover Ritual</button>
+                            </div>
+                        </template>
+                    </shopify-context>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Product Modal -->
+        <dialog id="product-modal" class="product-modal">
+            <shopify-context id="product-modal-context" type="product" wait-for-update>
+                <template>
+                    <button class="product-modal__close" onclick="document.getElementById('product-modal').close();">&#10005;</button>
+                    <div class="product-modal__layout">
+                        <div class="product-modal__media">
+                            <shopify-media width="600" height="800" query="product.featuredImage"></shopify-media>
+                        </div>
+                        <div class="product-modal__details">
+                            <h1 class="product-modal__title"><shopify-data query="product.title"></shopify-data></h1>
+                            
+                            <div style="font-family: var(--font-accent); color: var(--accent-gold); font-size: 0.8rem; letter-spacing: 0.1em; border: 1px solid var(--accent-gold); display: inline-block; padding: 4px 12px; border-radius: 24px;">HAUTE PARFUMERIE</div>
+                            
+                            <div class="product-modal__price-container">
+                                <shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
+                            </div>
+                            
+                            <shopify-variant-selector></shopify-variant-selector>
+                            
+                            <div style="width: 100%; margin-top: 24px; display: flex; flex-direction: column; gap: 16px;">
+                                <button class="cta-button" style="width: 100%;" onclick="document.getElementById('cart').addLine(event).showModal();" shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale">
+                                    ADD TO COLLECTION
+                                </button>
+                            </div>
+                            
+                            <div style="width: 100%; height: 1px; background-color: var(--border-bronze); margin: 24px 0;"></div>
+                            
+                            <div style="font-size: 1rem; color: rgba(245,240,232,0.8); line-height: 1.8;">
+                                <shopify-data query="product.descriptionHtml"></shopify-data>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <div shopify-loading-placeholder>Loading elegant details...</div>
+            </shopify-context>
+        </dialog>
+
+        <!-- Section 4: Philosophy -->
+        <section id="story" class="philosophy-section">
+            <div class="philosophy-image">
+                <video src="Perfume_Bottle_Generation_Complete.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="philosophy-content fade-in">
+                <h2>THE ART OF INVISIBLE LUXURY</h2>
+                <p>True luxury is never loud. It does not announce itself. It simply arrives — and everyone notices. Our fragrances are built on this philosophy. Sourced from the world's oldest scent traditions. Bottled in glass that feels like a relic. Worn by those who understand that the finest things in life are never rushed.</p>
+                <div class="quote-pull">
+                    "A fragrance is the last thing you put on and the first thing people remember"
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Scent Notes -->
+        <section id="scent-guide" class="scent-families">
+            <div class="section-header fade-in">
+                <h2>EXPLORE BY SCENT FAMILY</h2>
+            </div>
+            <div class="cards-container">
+                <a href="#collection" class="fam-card fade-in">
+                    <div class="fam-icon">◈</div>
+                    <div class="fam-title">DARK & SMOKY</div>
+                    <div class="fam-desc">For the ones who leave a mark</div>
+                </a>
+                <a href="#collection" class="fam-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="fam-icon">☼</div>
+                    <div class="fam-title">WARM & SPICED</div>
+                    <div class="fam-desc">For the ones who radiate warmth</div>
+                </a>
+                <a href="#collection" class="fam-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="fam-icon">❈</div>
+                    <div class="fam-title">CLEAN & PURE</div>
+                    <div class="fam-desc">For the ones who need no excess</div>
+                </a>
+                <a href="#collection" class="fam-card fade-in" style="animation-delay: 0.3s;">
+                    <div class="fam-icon">❦</div>
+                    <div class="fam-title">EARTHY & GREEN</div>
+                    <div class="fam-desc">For the ones born with quiet authority</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 6: Trust Bar Marquee -->
+        <div class="trust-bar">
+            <div class="marquee-content">
+                <span class="marquee-item">🕯 HAND CURATED FORMULAS</span>
+                <span class="marquee-item">✦</span>
+                <span class="marquee-item">50ML LUXURY FLACON</span>
+                <span class="marquee-item">✦</span>
+                <span class="marquee-item">WORLDWIDE SHIPPING</span>
+                <span class="marquee-item">✦</span>
+                <span class="marquee-item">SEALED & CERTIFIED</span>
+                <span class="marquee-item">✦</span>
+                <span class="marquee-item">SATISFACTION GUARANTEED</span>
+                
+                <!-- Repeat for endless feeling -->
+                <span class="marquee-item">🕯 HAND CURATED FORMULAS</span>
+                <span class="marquee-item">✦</span>
+                <span class="marquee-item">50ML LUXURY FLACON</span>
+                <span class="marquee-item">✦</span>
+                <span class="marquee-item">WORLDWIDE SHIPPING</span>
+                <span class="marquee-item">✦</span>
+                <span class="marquee-item">SEALED & CERTIFIED</span>
+                <span class="marquee-item">✦</span>
+                <span class="marquee-item">SATISFACTION GUARANTEED</span>
+            </div>
+        </div>
+
+        <!-- Section 7: Newsletter -->
+        <section id="contact" class="newsletter-section">
+            <h2 style="font-family: var(--font-accent); color: var(--accent-gold); font-size: 2rem; margin-bottom: 16px;">JOIN THE INNER CIRCLE</h2>
+            <p style="max-width: 600px; margin: 0 auto;">First access to new releases. Private offers. The world of Maison de Parfum — before anyone else.</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button type="button">REQUEST ACCESS</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 style="font-size: 1.25rem; font-family: var(--font-heading); color: var(--accent-cream);">MAISON DE PARFUM</h4>
+                    <p>Crafted for those who understand that scent is the only luxury you carry everywhere.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>THE COLLECTION</h4>
+                    <ul>
+                        <li><a href="#collection">Velour Noir</a></li>
+                        <li><a href="#collection">Ambre Soleil</a></li>
+                        <li><a href="#collection">Glacé Blanc</a></li>
+                        <li><a href="#collection">Rosseau Vert</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>INFORMATION</h4>
+                    <ul>
+                        <li><a href="#story">Our Story</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>FOLLOW THE HOUSE</h4>
+                    <div style="display:flex; gap: 16px; margin-top: 16px;">
+                        <!-- Minimal icons -->
+                        <a href="#" style="color: var(--accent-gold);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" style="color: var(--accent-gold);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-9 9V7m5 4V7"></path></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 Maison de Parfum. All rights reserved. | Privacy Policy | Terms
+            </div>
+        </footer>
+    </shopify-store>
+
+    <script>
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('site-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Simple Hero Carousel
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+        
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        setInterval(() => {
+            goToSlide(currentSlide + 1);
+        }, 6000);
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                goToSlide(parseInt(dot.getAttribute('data-index')));
+            });
+        });
+
+        // Intersection Observer for fade-in animations on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
